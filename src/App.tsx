@@ -23,6 +23,7 @@ import { ProtectionSimulator } from "./components/ProtectionSimulator";
 export default function App() {
   const {
     profile: PROFILE,
+    portraitUrl,
     metrics: METRICS,
     builds: BUILDS,
     milestones: CAREER_TIMELINE,
@@ -288,16 +289,28 @@ export default function App() {
           </div>
 
           <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-xl border border-dashed border-slate-700 bg-[#0A0E14] p-5 flex items-center gap-4">
-              <div className="h-12 w-12 rounded-lg border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center font-display font-bold text-emerald-400 shrink-0">
-                EA
+            {portraitUrl ? (
+              <div className="rounded-xl overflow-hidden border border-slate-800 bg-[#0A0E14]">
+                <img
+                  src={portraitUrl}
+                  alt={PROFILE.fullName}
+                  className="w-full aspect-[4/5] object-cover"
+                />
               </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase text-emerald-400">Portrait Slot</p>
-                <p className="text-sm font-semibold text-white">{PROFILE.fullName}</p>
-                <p className="text-xs text-slate-400">Ready for your real site headshot.</p>
+            ) : (
+              <div className="rounded-xl border border-dashed border-slate-700 bg-[#0A0E14] p-5 flex items-center gap-4">
+                <div className="h-12 w-12 rounded-lg border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center font-display font-bold text-emerald-400 shrink-0">
+                  EA
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase text-emerald-400">Portrait Slot</p>
+                  <p className="text-sm font-semibold text-white">{PROFILE.fullName}</p>
+                  <p className="text-xs text-slate-400">
+                    Upload your headshot in the Admin Studio to display it here.
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="rounded-xl border border-slate-800 bg-[#0A0E14] p-5">
               <div className="flex items-center gap-2 font-mono text-xs uppercase text-amber-400 mb-3">
