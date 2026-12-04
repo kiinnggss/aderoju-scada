@@ -13,19 +13,22 @@ import {
   Zap,
 } from "lucide-react";
 import {
-  BUILDS,
-  CAREER_TIMELINE,
-  CREDENTIALS,
   DISCIPLINES,
   HARDWARE_ECOSYSTEM,
-  METRICS,
-  PROFILE,
 } from "./data/personalData";
+import { useLivePortfolio } from "./data/useLivePortfolio";
 import { LiveScadaDiagram } from "./components/LiveScadaDiagram";
 import { ProtectionSimulator } from "./components/ProtectionSimulator";
 
 export default function App() {
-  const [selectedSlug, setSelectedSlug] = useState(BUILDS[0].slug);
+  const {
+    profile: PROFILE,
+    metrics: METRICS,
+    builds: BUILDS,
+    milestones: CAREER_TIMELINE,
+    credentials: CREDENTIALS,
+  } = useLivePortfolio();
+  const [selectedSlug, setSelectedSlug] = useState(BUILDS[0]?.slug ?? "");
   const activeBuild = BUILDS.find((b) => b.slug === selectedSlug) ?? BUILDS[0];
 
   return (
